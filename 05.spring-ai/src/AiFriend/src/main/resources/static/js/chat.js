@@ -3,14 +3,9 @@ const messages = document.querySelector("#messages");
 const conversationText = document.querySelector("#conversationId");
 let conversationId = "";
 
-function addMessage(sender, messageText) {
+function addMessage(role, messageText) {
     const bubble = document.createElement("li");
-    bubble.className = "bubble";
-    if (sender === "me") {
-        bubble.classList.add("me");
-    } else if (sender === "ai") {
-        bubble.classList.add("ai");
-    }
+    bubble.className = "bubble " + role;
     
     const message = document.createElement("p");
     message.className = "message";
@@ -32,7 +27,7 @@ form.addEventListener("submit", async (event) => {
     event.preventDefault();
     const questionInput = document.querySelector("#question");
     let question = questionInput.value;
-    addMessage("me", question);
+    addMessage("user", question);
     questionInput.value = "";
 
     const response = await fetch("/api/chat", {
@@ -46,5 +41,5 @@ form.addEventListener("submit", async (event) => {
     const answer = await response.json();
     conversationText.textContent = answer.conversationId;
     conversationId = answer.conversationId;
-    addMessage("ai", answer.answer);
+    addMessage("assistant", answer.answer);
 });

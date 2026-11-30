@@ -15,12 +15,12 @@ p { margin: 0; }
     padding: 10px;
 }
 
-.me {
+.user {
     background-color: aliceblue;
     margin: 10px 10px 10px auto;
 }
 
-.ai {
+.assistant {
     background-color:khaki;
     margin: 10px auto 10px 10px;
 }
