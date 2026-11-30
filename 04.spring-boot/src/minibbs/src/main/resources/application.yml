@@ -1,0 +1,13 @@
+server:
+    port: 10000
+
+spring:
+    application:
+        name: minibbs
+    ai:
+        openai:
+            base-url: http://localhost:1234/v1
+            api-key: lm-studio
+            chat:
+                model: gemma-4-e2b-it
+                temperature: 0.7
