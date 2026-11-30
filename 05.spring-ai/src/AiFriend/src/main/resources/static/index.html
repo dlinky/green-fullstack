@@ -4,12 +4,23 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>레이의 AI 친구</title>
+    <link rel="stylesheet" href="/css/style.css">
     <script src="/js/chat.js" defer></script>
 </head>
 <body>
     <main class="chat">
         <h1>레이의 AI 친구</h1>
-        <ol id="messages" aria-live="polite"></ol>
+        <p>대화 세션 ID : <span id="conversationId">아직 생성되지 않았습니다.</span></p>
+        <ol id="messages" aria-live="polite">
+            <li class="bubble me">
+                <p class="message">안녕</p>
+                <p class="bubble-time">15:01</p>
+            </li>
+            <li class="bubble ai">
+                <p class="message">안녕!</p>
+                <p class="bubble-time">15:05</p>
+            </li>
+        </ol>
         <form id="chat-form">
             <label for="question">질문</label>
             <input id="question" name="question" required>

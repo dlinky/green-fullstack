@@ -1,0 +1,32 @@
+p { margin: 0; }
+
+.chat {
+    width: 100vw; max-width: 600px;
+}
+
+.messages { padding: 0; }
+
+.bubble {
+    display: block;
+    width: auto; max-width: 400px;
+    font-size: 13px;
+    border: black 1px solid;
+    border-radius: 5px;
+    padding: 10px;
+}
+
+.me {
+    background-color: aliceblue;
+    margin: 10px 10px 10px auto;
+}
+
+.ai {
+    background-color:khaki;
+    margin: 10px auto 10px 10px;
+}
+
+.bubble-time {
+    font-size: 9px;
+    color: gray;
+    text-align: right;
+}

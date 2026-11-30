@@ -1,4 +1,6 @@
 package com.example.aifriend;
+import java.util.UUID;
+
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
@@ -16,10 +18,14 @@ public class ChatController {
     }
 
     @PostMapping("/chat")
-    public ChatResponse chat(@RequestBody ChatRequest request) {
+    public ChatAnswer chat(@RequestBody ChatRequest request) {
+        String conversationId = request.conversationId();
         if (request.question() == null || request.question().isBlank()) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "질문을 입력해 줘.");
         }
-        return new ChatResponse(aiChatService.ask(request.question()));
+        if (conversationId == null || conversationId.isBlank()) conversationId = UUID.randomUUID().toString();
+
+        System.out.println(conversationId);
+        return new ChatAnswer(conversationId, aiChatService.ask(conversationId, request.question()));
     }
 }
