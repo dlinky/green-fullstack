@@ -1,9 +1,13 @@
 package com.example.aifriend;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.http.HttpStatus;
+import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.server.ResponseStatusException;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
 
 @RestController
+@RequestMapping("/api")
 public class ChatController {
     private final AiChatService aiChatService;
 
@@ -11,16 +15,11 @@ public class ChatController {
         this.aiChatService = aiChatService;
     }
 
-    @GetMapping("/helloChat")
-    public String hello() {
-        return new String("hello in ChatController");
+    @PostMapping("/chat")
+    public ChatResponse chat(@RequestBody ChatRequest request) {
+        if (request.question() == null || request.question().isBlank()) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "질문을 입력해 줘.");
+        }
+        return new ChatResponse(aiChatService.ask(request.question()));
     }
-    
-
-    @GetMapping("/ask")
-    public String askString(
-        @RequestParam("askString") String askString) {
-        String response = aiChatService.ask(askString);
-        return response;
-    }   
 }
