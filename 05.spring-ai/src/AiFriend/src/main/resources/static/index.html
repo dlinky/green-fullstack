@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>레이의 AI 친구</title>
+    <script src="/js/chat.js" defer></script>
+</head>
+<body>
+    <main class="chat">
+        <h1>레이의 AI 친구</h1>
+        <ol id="messages" aria-live="polite"></ol>
+        <form id="chat-form">
+            <label for="question">질문</label>
+            <input id="question" name="question" required>
+            <button type="submit">보내기</button>
+        </form>
+    </main>
+</body>
+</html>
