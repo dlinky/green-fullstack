@@ -1,3 +1,24 @@
+server:
+  port: 8080
+
 spring:
   application:
     name: NewAiFriend
+  ai:
+    openai:
+      api-key: lmstudio
+      base-url: http://localhost:1234/v1
+      chat:
+        model: gemma-4-e2b-it
+        temperature: 0.7
+    model:
+      audio:
+        speech: none
+        transcription: none
+      image: none
+      embedding: none
+      moderation: none
+  datasource:
+    url: jdbc:mysql://localhost:3306/new_ai_friend
+    username: root
+    password: Fi!es0nic
