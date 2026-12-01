@@ -30,3 +30,9 @@ p { margin: 0; }
     color: gray;
     text-align: right;
 }
+
+.error {
+    background-color: mistyrose;
+    border-color: crimson;
+    margin: 10px auto 10px 10px;
+}
