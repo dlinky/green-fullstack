@@ -1,4 +1,5 @@
 package com.example.aifriend;
+import java.time.LocalDateTime;
 import java.util.UUID;
 
 import org.springframework.http.HttpStatus;
@@ -12,9 +13,11 @@ import org.springframework.web.bind.annotation.RequestBody;
 @RequestMapping("/api")
 public class ChatController {
     private final AiChatService aiChatService;
+    private final ChatRepository chatRepository;
 
-    public ChatController(AiChatService aiChatService) {
+    public ChatController(AiChatService aiChatService, ChatRepository chatRepository) {
         this.aiChatService = aiChatService;
+        this.chatRepository = chatRepository;
     }
 
     @PostMapping("/chat")
@@ -23,9 +26,15 @@ public class ChatController {
         if (request.question() == null || request.question().isBlank()) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "질문을 입력해 줘.");
         }
-        if (conversationId == null || conversationId.isBlank()) conversationId = UUID.randomUUID().toString();
+        if (conversationId == null || conversationId.isBlank()) {
+            conversationId = UUID.randomUUID().toString();
+            chatRepository.saveConversation(conversationId);
+        }
+        chatRepository.saveMessage(conversationId, "user", request.question());
 
-        System.out.println(conversationId);
-        return new ChatAnswer(conversationId, aiChatService.ask(conversationId, request.question()));
+        String answer = aiChatService.ask(conversationId, request.question());
+        chatRepository.saveMessage(conversationId, "assistant", answer);
+
+        return new ChatAnswer(conversationId, answer);
     }
 }
