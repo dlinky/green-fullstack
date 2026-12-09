@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        * {box-sizing: border-box;}
+        #main {width: 80%; margin: 0 auto;}
+        table, th, td {
+            border: 1px solid #333;
+            border-collapse: collapse;
+        }
+        table {width: 100%;}
+        th:nth-of-type(1) {width:25%;}
+        th:nth-of-type(2) {width:25%;}
+        th:nth-of-type(3) {width:25%;}
+        th:nth-of-type(4) {width:25%;}
+        tr:not(tr:first-of-type):hover {background-color: yellow;}
+    </style>
+    <script>
+        var people = []
+        function Person(name, email, tel, bDate) {
+            this.name = name
+            this.email = email
+            this.tel = tel
+            this.bDate = bDate
+
+            let today = new Date()
+            let bYear = bDate.substring(0, 4)
+            this.age = today.getFullYear() - bYear;
+        }
+
+        Person.prototype.toString = function() {
+            let tag = '<tr>'
+            tag     += '<td>' + this.name + '</td>'
+            tag     += '<td>' + this.email + '</td>'
+            tag     += '<td>' + this.tel + '</td>'
+            tag     += '<td>' + this.age + '</td>'
+            tag     += '</tr>'
+            return tag
+        }
+
+        function header() {
+            let tag = '<tr>';
+            tag     += '<td>이름</td>'
+            tag     += '<td>이메일</td>'
+            tag     += '<td>전화</td>'
+            tag     += '<td>나이</td>'
+            tag     += '</tr>'
+            return tag
+        }
+
+        function displayList() {
+            const listEl = document.getElementById('list')
+            let tag = ''
+            tag += header();
+
+            for (const person of people) {
+                tag += person.toString();
+            }
+            listEl.innerHTML = tag;
+        }
+
+        window.onload = function () {
+            const btnAddEl = document.getElementById('btnAdd')
+            const nameEl = document.getElementById('name')
+            const emailEl = document.getElementById('email')
+            const telEl = document.getElementById('tel')
+            const bDateEl = document.getElementById('bDate')
+
+            btnAddEl.addEventListener('click', function() {
+                let person = new Person(
+                    nameEl.value, emailEl.value, telEl.value, bDateEl.value
+                )
+                people.push(person)
+                displayList()
+            })
+        }
+
+    </script>
+</head>
+<body>
+    <div id="main">
+        <h2>학생정보</h2>
+        이름<input type="text" id="name">
+        이메일<input type="email" id="email">
+        전화<input type="tel" id="tel">
+        생일<input type="date" id="bDate" value="2026-12-09">
+        <input type="button" id="btnAdd" value="Add">
+        <hr />
+        <table id="list"></table>
+    </div>
+</body>
+</html>

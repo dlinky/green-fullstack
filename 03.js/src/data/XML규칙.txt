@@ -1,0 +1,16 @@
+XML : eXtensible Markup Langage
+규칙 까다롭다
+1.  대소문자 구분 
+2.  속성은 반드시 ""안에 표시 href=""
+3.  tag 는 반드시 쌍으로 표시
+    <div></div> : 더블 태그
+    <br />  : 단일 태그   
+4.  root element 는 한개다 
+5.  시작할때 버전
+<?xml version="1.0" encoding="UTF-8" ?>  
+6.  중요 :  주석 <!--   -->
+    태그안에는 주석사용 절대 금지
+    
+
+<html>
+ <a href=""

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script>
+        var product = {
+            제품명  : '새우깡',
+            유형    : '스낵',
+            성분    : ['새우쪼금','밀가루','설탕'],
+            무게    : 300,
+            제조사  : '넝심',
+            출력    : function() {
+            // toString    : function() {
+                let msg   = '';
+                msg      += this.제품명 + ','
+                msg      += this.유형   + ','
+                msg      += this.무게 
+                alert(msg)
+            }
+        }
+        product.제조일 = new Date();
+        console.log(product)
+        product.출력()
+        alert(product.제품명 + product.제조일.toLocaleDateString())
+
+        let json = JSON.stringify(product)
+        console.log(product)
+        console.log(json)
+        let productObj = JSON.parse(json)
+        console.log(productObj)
+        productObj.인쇄 = function() {
+            alert(productObj.제품명 + '을 만듭니다')
+        }
+        productObj.인쇄()
+    </script>
+</head>
+<body>
+    
+</body>
+</html>

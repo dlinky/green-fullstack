@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        div { border: 1px solid blue; }
+    </style>
+</head>
+<body>
+    <h2>JS 연습</h2>
+    <div></div>
+    <button id="btn1">Click</button>
+    <script>
+        let val;
+        console.log(val);
+        let val2 = null;
+        console.log(val2);
+
+        let singer = {
+            num: 1,
+            name: "이문세",
+            title: "붉은 노을",
+            age: 60
+        };
+        console.log(singer);
+        console.log(singer.name);
+        console.log(JSON.stringify(singer));
+
+        const btn1El = document.getElementById("btn1");
+        if (btn1El == null) {
+            alert('element가 없어요')
+        } else {
+            btn1El.onclick = function () {
+                const divEl = document.querySelector("div");
+                divEl.innerHTML = "<h2>Hello</h2>";
+                divEl.style = "border:10px dotted red";
+            }
+        }
+    </script>
+</body>
+</html>

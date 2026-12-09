@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        h1, p { border: 1px solid blue; padding: 20px;}
+    </style>
+    <script>
+        window.onload = function() {
+            document.getElementById('header').onclick = function(event) {
+                console.log(event)
+                alert('header click')
+            }
+            document.getElementById('paragraph').onclick = function(event) {
+                event.stopPropagation();
+                console.log(event)
+                alert('paragraph click')
+            }
+        }
+    </script>
+</head>
+<body>
+    <h1 id="header">
+        <p id="paragraph">Hello</p>
+    </h1>
+    
+</body>
+</html>

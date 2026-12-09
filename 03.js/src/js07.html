@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div id="output"></div>
+    <script>
+        const outputEl = document.querySelector('#output')
+
+        let id = setInterval(function() {
+            outputEl.innerHTML = (new Date()).toLocaleString();
+        }, 1000);
+
+        setTimeout(() => {
+            clearInterval(id)
+        }, 5*1000);
+    </script>
+</body>
+</html>

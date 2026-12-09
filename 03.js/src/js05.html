@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+
+    </style>
+    <script>
+        window.onload = function() {
+            let header = document.createElement('h1')
+            header.style.border = "2px solid black";
+            header.style.color = "orange";
+            header.style.width = '500px'
+            header.innerHTML = '펭귄 그림'
+
+            console.log(header)
+            console.dir(header)
+            document.body.prepend(header)
+
+            let img2 = document.createElement('img')
+            img2.setAttribute('id', 'img2')
+            img2.setAttribute('src', 'images/Penguins.jpg')
+            img2.setAttribute('width', 500)
+            img2.setAttribute('height', 350)
+            img2.setAttribute('alt', '펭귄 그림2')
+            img2.setAttribute('data-val', 'haha345')
+            document.body.appendChild(img2)
+
+            let hr = document.createElement('hr')
+            let img3 = document.createElement('img')
+            img3.src = 'images/Penguins.jpg'
+            img3.width = 500
+            img3['height'] = 350
+            img3['data-val'] = 'haha567'
+            document.body.appendChild(img3)
+        }
+    </script>
+</head>
+<body>
+    <img src="images/Penguins.jpg" alt="펭귄 그림"
+        width="500" height="350" data-val="haha123" id="img1" />
+</body>
+</html>

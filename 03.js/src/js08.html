@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        div, h1, p { border: 2px solid blue; padding: 10px;}
+    </style>
+</head>
+<body>
+    <h2>이벤트 버블링 : 이벤트 상위로 전달된다</h2>
+    <div onclick="alert('Outer div1')">
+        <div onclick="alert('Inner Div2')">
+            <h1 onclick="alert('h1 클릭')">
+                <p onclick="alert('p 클릭')">
+                    Hello
+                </p>
+            </h1>
+        </div>
+    </div>
+</body>
+</html>

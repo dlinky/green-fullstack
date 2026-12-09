@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script>
+        function Student (name, kor, eng, mat) {
+            this.name = name
+            this.kor = kor
+            this.eng = eng
+            this.mat = mat
+    
+            this.getTot = function() {
+                return this.kor + this.eng + this.mat
+            }
+            this.getAvg = function() {
+                return this.getTot() / 3
+            }
+            this.toString = function() {
+                return this.name + ','
+                    +this.getTot().toFixed(2)
+                    +this.getAvg().toFixed(2)
+            }
+        }
+
+        let students = []
+        students.push(new Student('아이유', 100, 90, 80))
+        students.push(new Student('원이', 80, 20, 80))
+        students.push(new Student('미나미', 60, 90, 80))
+        students.push(new Student('제나', 15, 90, 80))
+
+        let output = '<ul>'
+        for (const student of students) {
+            output += '<li>' + student + '</li>'
+        }
+        output += '</ul>'
+        window.onload = function() {
+            const divEl = document.querySelector('div')
+            divEl.innerHTML = output
+        }
+    </script>
+</head>
+<body>
+    <div></div>
+</body>
+</html>
