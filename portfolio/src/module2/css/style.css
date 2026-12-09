@@ -1,0 +1,21 @@
+h1 {
+    color: #18324b;
+}
+.study-card {
+    background-color: white;
+    border: 1px solid black;
+
+    border-radius: 18px; padding: 24px; margin: 20px auto;
+}
+.button-row {
+    display: flex; gap: 12px;
+}
+.review-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+}
+@media(max-width: 600px) {
+    .review-grid {grid-template-columns: 1fr;}
+}
+#message {
+    font-size: 18px;
+}
